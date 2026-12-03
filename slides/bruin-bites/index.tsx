@@ -558,43 +558,73 @@ const Closing: Page = () => (
 export const notes: (string | undefined)[] = [
   `Speaker: Dheeraj · ~20s
 
-Hi, we're Bruin Bites. Our app lets UCLA students rank the food at the dining halls. We're Abhinav, Dheeraj, Isaac, Sampath, and Ved.`,
+Hey everyone! We're Bruin Bites. We built an app that helps UCLA students figure out what’s actually worth eating at the dining halls. Our team consists of Abhinav, Dheeraj, Isaac, Sampath, and Ved.`,
   `Speaker: Dheeraj · ~30s
 
-There are four dining halls and a long menu at each one, but nothing tells you which dishes are actually good, and star ratings all drift to 4 out of 5. Bruin Bites has the real menus for all four halls, with search across every hall and diet filters. Ved will show how ranking works.`,
+So, with four dining halls and menus that are constantly changing, it's pretty hard to know what's actually good. And with traditional star ratings, everything somehow ends up being a four out of five.
+
+We wanted to build something better. With Bruin Bites, you can explore menus across all four dining halls, search for dishes, and filter based on your dietary preferences.
+
+I'll pass it over to Ved to show how our ranking system works.`,
   `Speaker: Ved · ~50s
 
-Talk over the clip: tap "Liked it", answer "Which was better?" twice, and the app saves the rank and awards the "Hall Hopper" badge.
+Instead of giving a dish a star rating, you tell us whether you liked it, and then we ask you to compare it with dishes you've already tried.
 
-Each answer halves the range of possible spots, so it's a binary search. The server only stores each dish's position in its group and turns positions into a score out of 10 when it reads them, so moving one dish never rewrites every score.`,
+As you can see here, after just a couple of comparisons, we find where the dish belongs in your rankings. You can also earn badges along the way.
+
+Under the hood, we're using binary search. Each comparison cuts the number of possible positions in half.
+
+We also only store the positions of dishes and calculate their scores out of 10 when needed. That way, moving a dish doesn't require us to recalculate and store everyone's scores.`,
   `Speaker: Abhinav · ~40s
 
-Talk over the clip: open De Neve and scroll its Top this week list. The top list averages everyone's rankings from the last 7 days, and a dish needs at least 3 rankings to show up, so one person can't push a dish to the top.`,
+Now, what if you just want to know what's good at a particular dining hall?
+
+Here, we're opening De Neve and looking at its top dishes for the week.
+
+We average everyone's rankings from the past seven days. We also require at least three rankings before a dish appears, so the leaderboard isn't based on just one person's opinion.`,
   `Speaker: Isaac · ~40s
 
-Talk over the clip: search for isaac, follow them, and open the Friends Feed to see their newest rankings. Your rankings are only visible to you and people who follow you.
+We also wanted to make the experience a little more social.
 
-We also built photo uploads, adding a missing dish, a Want to Try list, and badges like "First Bite" and "Hall Hopper". Happy to show any of those in questions. Sampath will cover what we learned.`,
+You can search for your friends, follow them, and see what they've been eating and ranking through the Friends Feed.
+
+For privacy, your rankings are only visible to you and your followers.
+
+We also built photo uploads, custom dish submissions, a Want to Try list, and a badge system. We'd be happy to show more of those during the Q&A.
+
+Now, Sampath will talk about what we learned throughout the project.`,
   `Speaker: Sampath · ~40s
 
-On to what we learned. First, what went well.
+There were a few things that worked really well for us.
 
-CI ran lint, tests, and the build on every pull request from week 3, and every merge to main deployed to Render on its own.
+Starting in week three, we had CI automatically running our lint checks, tests, and builds on every pull request. Merging to main also automatically deployed our app to Render.
 
-Reading each other's code caught real bugs: login didn't regenerate the session, and re-rating a dish could leave two dishes at the same position.
+Code reviews helped us catch some real bugs, including a session issue during login and duplicate ranking positions.
 
-Splitting every user story into a frontend issue and a backend issue let five people work in parallel.`,
+We also split our features into frontend and backend issues, which allowed all five of us to work in parallel.`,
   `Speaker: Ved · ~40s
 
-The downside of that split: the compare screen merged on November 6, but the ranking API didn't merge until November 25. For 19 days, ranking only worked against fake data.
+That frontend and backend split also came with some challenges.
 
-Reviews stalled, so six PRs merged on November 25 and twelve on November 27. End-to-end tests were among the last things we added.`,
+For example, our comparison screen was merged on November 6, but the actual ranking API wasn't merged until November 25. So, for 19 days, the frontend was running entirely on mock data.
+
+We also fell behind on code reviews, which led to six PRs being merged on one day and twelve on another.
+
+Because of that, end-to-end testing happened much later than we would've liked.`,
   `Speaker: Abhinav · ~40s
 
-Next time we'd write the API contract before either side starts, add an end-to-end test in week 1,. Both would have surfaced the integration bugs weeks earlier.`,
+If we were starting over, we'd do two things differently.
+
+First, we'd agree on the API contract before starting frontend or backend development, so both sides know exactly what to expect.
+
+Second, we'd introduce end-to-end testing in week one rather than towards the end of the project.
+
+Both would've helped us catch integration issues much earlier and made the last few weeks a lot smoother.`,
   `Speaker: Dheeraj · ~10s
 
-Thanks. The live site is bruin-bites.onrender.com. Happy to take questions.`,
+And that's Bruin Bites! You can try it out at bruin-bites.onrender.com.
+
+Thanks for listening! We're happy to take any questions.`,
 ];
 
 export const meta: SlideMeta = {
