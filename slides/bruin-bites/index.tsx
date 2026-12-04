@@ -378,12 +378,15 @@ const Cover: Page = () => (
       </p>
       <div style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: 96 }}>
         <Fact label="Team" delay="0.55s">
+          05
+        </Fact>
+        <Fact label="Members" delay="0.67s">
           Abhinav Garg, Dheeraj Koppu, Isaac Pan, Sampath Kalagarla, Ved Vyas
         </Fact>
-        <Fact label="TA" delay="0.67s">
+        <Fact label="TA" delay="0.79s">
           Anthony Cuturrufo
         </Fact>
-        <Fact label="Course" delay="0.79s">
+        <Fact label="Course" delay="0.91s">
           CS 35L, Fall 2026
         </Fact>
       </div>
